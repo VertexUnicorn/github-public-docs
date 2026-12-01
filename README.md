@@ -87,12 +87,14 @@ the build still runs, and the workflow opens an issue that shows the diff. To re
 4. Run the image with the name that `load-image.sh` prints:
 
    ```sh
-   docker run --rm --init -p 4000:4000 ghcr.io/vertexunicorn/github-public-docs:<tag>
+   docker run --rm -p 4000:4000 ghcr.io/vertexunicorn/github-public-docs:<tag>
    ```
 
    The site is at `http://localhost:4000`, and `/healthcheck` returns 200 once the server is
-   ready. Without `--init`, the server ignores the stop signal, so stopping the container
-   takes 10 seconds.
+   ready. When the container is stopped, the server stops serving requests right away, but
+   it only exits after 25 seconds. `docker stop` kills it after 10 seconds, which is
+   harmless because the server keeps no state. To let it exit on its own, add
+   `--stop-timeout 30`.
 
 ## Build locally
 
