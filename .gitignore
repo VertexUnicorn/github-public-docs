@@ -1,0 +1,7 @@
+# The github/docs checkout and the bundle that the scripts write.
+.cache/
+dist/
+
+# Editor swap and backup files, which can record the local user name, host name, and paths.
+.*.sw[a-p]
+*~
